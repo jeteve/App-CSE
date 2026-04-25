@@ -37,7 +37,7 @@ my $content_dir = Path::Class::Dir->new('t/toindex');
 }
 
 SKIP: {
-    skip "Perl too old.", 3  unless ( $] ge '5.14' );
+    skip "Perl too old.", 3  unless ( $] >= 5.014 );
     ## Searching for some method, but excluding the declaration
     local @ARGV = (  '--idx='.$idx_dir, 'some_method', '-decl:some_method', '--dir='.$content_dir.'');
     my $cse = App::CSE->new();
